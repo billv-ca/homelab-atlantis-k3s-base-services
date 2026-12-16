@@ -64,7 +64,7 @@ resource "kubernetes_stateful_set_v1" "omada" {
         host_network = true
         container {
           name              = "omada-controller"
-          image             = "mbentley/omada-controller:6.3"
+          image             = "mbentley/omada-controller:6.4"
           image_pull_policy = "Always"
           volume_mount {
             name       = "omada-data"
@@ -82,6 +82,11 @@ resource "kubernetes_stateful_set_v1" "omada" {
           port {
             name           = "https"
             container_port = 8043
+            protocol       = "TCP"
+          }
+          port {
+            name           = "fw-upgrade"
+            container_port = 8044
             protocol       = "TCP"
           }
           port {
@@ -234,6 +239,12 @@ resource "kubernetes_service_v1" "omada_controller" {
       name        = "https"
       port        = 8043
       target_port = 8043
+      protocol    = "TCP"
+    }
+    port {
+      name        = "fw-upgrade"
+      port        = 8044
+      target_port = 8044
       protocol    = "TCP"
     }
     port {
