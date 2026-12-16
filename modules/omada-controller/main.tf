@@ -85,7 +85,7 @@ resource "kubernetes_stateful_set_v1" "omada" {
             protocol       = "TCP"
           }
           port {
-            name           = "firmware-upgrade"
+            name           = "fw-upgrade"
             container_port = 8044
             protocol       = "TCP"
           }
@@ -242,7 +242,7 @@ resource "kubernetes_service_v1" "omada_controller" {
       protocol    = "TCP"
     }
     port {
-      name        = "firmware-upgrade"
+      name        = "fw-upgrade"
       port        = 8044
       target_port = 8044
       protocol    = "TCP"
